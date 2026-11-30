@@ -6,7 +6,12 @@
 <title>Wedding Minigolf: How We Built Ours · The Resourceful Bride</title>
 <meta name="description" content="Three wedding minigolf holes, sketched on a napkin and built in a weekend for a trilingual wedding. Get the free rules card in English, French and German.">
 <link rel="canonical" href="https://theresourcefulbride.com/minigolf">
+<link rel="alternate" hreflang="en" href="https://theresourcefulbride.com/minigolf">
+<link rel="alternate" hreflang="fr" href="https://theresourcefulbride.com/fr/minigolf">
+<link rel="alternate" hreflang="de" href="https://theresourcefulbride.com/de/minigolf">
+<link rel="alternate" hreflang="x-default" href="https://theresourcefulbride.com/minigolf">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Sketched on a napkin: our wedding minigolf">
 <meta property="og:description" content="Three minigolf holes built for a trilingual wedding, and a free rules card in English, French and German.">
 <meta property="og:url" content="https://theresourcefulbride.com/minigolf">
@@ -502,10 +507,10 @@
 
   <!-- ================= HERO ================= -->
   <section class="hero wrap">
-    <p class="kicker">Real Wedding Detail · Lawn Games</p>
+    <p class="kicker">Real Wedding Detail · <b style="color:var(--gold);font-weight:400;">EN</b> · <a href="fr/minigolf">FR</a> · <a href="de/minigolf">DE</a></p>
     <h1>Sketched on a napkin.</h1>
     <div class="double-rule"></div>
-    <p class="lede">Three minigolf holes my dad and I built for our wedding. Guests from 4 to 87 years old played them all weekend, in three languages.</p>
+    <p class="lede">Three minigolf holes my dad and I built for our wedding. Guests from four to 87 played them all weekend, in three languages.</p>
     <div class="hero-ctas">
       <a class="btn" href="#rules-card">Get the free rules card</a>
       <a class="btn ghost" href="#build-guide">The build guide</a>
@@ -555,12 +560,7 @@
       <p class="eyebrow">Free · English, French, German</p>
       <h2>The rules card</h2>
       <p class="lede">The card we set next to our course: the rules and the scoring in all three languages, on one printable page. Leave your email and the card comes straight to your inbox.</p>
-      <!-- ==================================================== -->
-      <!-- MAILERLITE: the form posts to the address in         -->
-      <!-- MAILERLITE_ACTION in the script at the bottom of     -->
-      <!-- this file. Until it is filled in, the button shows   -->
-      <!-- a friendly "opening soon" note and sends nothing.    -->
-      <!-- ==================================================== -->
+      <!-- MAILERLITE: this form posts to MAILERLITE_ACTION in the script at the bottom (the EN form). -->
       <form class="signup" id="rules-form" novalidate style="justify-content:center;">
         <label class="sr-only" for="rules-email">Your email address</label>
         <input type="email" id="rules-email" name="fields[email]" placeholder="Your email address" autocomplete="email" required>
@@ -630,17 +630,12 @@
       <li><a href="https://www.etsy.com/shop/ResourcefulBrides" target="_blank" rel="noopener">Etsy Shop</a></li>
       <li><a href="https://www.instagram.com/theresourcefulbride" target="_blank" rel="noopener">Instagram</a></li>
     </ul>
+    <p class="langs"><b style="color:var(--gold);font-weight:400;">EN</b> · <a href="fr/minigolf" style="color:inherit;text-decoration:none;">FR</a> · <a href="de/minigolf" style="color:inherit;text-decoration:none;">DE</a></p>
     <p class="legal">© 2026 The Resourceful Bride. AI drafts, you decide.</p>
   </div>
 </footer>
 
 <script>
-  /* ==================================================== */
-  /* MAILERLITE: paste the form address here. It is the   */
-  /* action="..." value from MailerLite's "HTML code"     */
-  /* embed and looks like                                 */
-  /* https://assets.mailerlite.com/jsonp/.../subscribe    */
-  /* ==================================================== */
   var MAILERLITE_ACTION = 'https://assets.mailerlite.com/jsonp/2265314/forms/205553470416094332/subscribe';
   /* Counts a form view in MailerLite's form statistics, same as their own embed. */
   try { fetch('https://assets.mailerlite.com/jsonp/2265314/forms/205553470416094332/takel'); } catch(e) {}
