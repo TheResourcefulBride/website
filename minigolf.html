@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Minigolf: How We Built Ours · The Resourceful Bride</title>
+<meta name="description" content="Three wedding minigolf holes, sketched on a napkin and built in a weekend for a trilingual wedding. Get the free rules card in English, French and German.">
+<link rel="canonical" href="https://theresourcefulbride.com/minigolf">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sketched on a napkin: our wedding minigolf">
+<meta property="og:description" content="Three minigolf holes built for a trilingual wedding, and a free rules card in English, French and German.">
+<meta property="og:url" content="https://theresourcefulbride.com/minigolf">
+<meta property="og:image" content="https://theresourcefulbride.com/images/minigolf-hearts.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#334331;
+    --forest-deep:#283527;
+    --cream:#FAF8F5;
+    --sand:#F1EDE5;
+    --gold:#C6A56C;
+    --gold-soft:#D8C09A;
+    --ink:#2E362D;
+    --muted:#6A7566;
+    --serif:'Libre Baskerville', Baskerville, 'Baskerville Old Face', Garamond, serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  [id]{scroll-margin-top:88px;} /* anchored sections land below the sticky header */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none!important;transition:none!important;}
+  }
+  body{
+    font-family:var(--serif);
+    background:var(--cream);
+    color:var(--ink);
+    font-size:17px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--forest);}
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  .kicker a{color:inherit;text-decoration:none;}
+  .kicker a:hover{color:var(--gold);}
+  .narrow{max-width:680px;margin:0 auto;}
+
+  /* ---------- utility type: letterspaced Baskerville caps ---------- */
+  .caps{
+    font-family:var(--serif);
+    text-transform:uppercase;
+    letter-spacing:0.22em;
+  }
+
+  /* ---------- eyebrows, rules, headings ---------- */
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.26em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"✦";margin-right:10px;font-size:10px;}
+  h1,h2,h3{font-weight:400;color:var(--forest);line-height:1.25;}
+  h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px;}
+  h3{font-size:20px;margin-bottom:10px;}
+  .lede{font-size:clamp(17px,2vw,19px);color:var(--ink);}
+  .double-rule{
+    width:120px;margin:26px auto;
+    border-top:1px solid var(--gold);
+    border-bottom:1px solid var(--gold);
+    height:5px;
+  }
+  .section{padding:96px 0;}
+  .section.alt{background:var(--sand);}
+  .center{text-align:center;}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-block;
+    font-family:var(--serif);
+    font-size:13px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    text-decoration:none;
+    white-space:nowrap;
+    padding:16px 32px;
+    border:1px solid var(--forest);
+    background:var(--forest);
+    color:var(--cream);
+    transition:background .25s ease,color .25s ease;
+    cursor:pointer;
+  }
+  .btn:hover{background:var(--forest-deep);}
+  .btn.ghost{background:transparent;color:var(--forest);}
+  .btn.ghost:hover{background:var(--forest);color:var(--cream);}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--forest-deep);}
+  .btn.gold:hover{background:var(--gold-soft);border-color:var(--gold-soft);}
+  .btn.small{padding:12px 22px;font-size:12px;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,248,245,0.96);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(198,165,108,0.35);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;
+    padding:16px 0;
+  }
+  .wordmark{
+    text-decoration:none;
+    color:var(--forest);
+    font-family:var(--serif);
+    font-size:14px;
+    letter-spacing:0.26em;
+    text-transform:uppercase;
+    line-height:1.55;
+    white-space:nowrap;
+  }
+  .wordmark span{display:block;}
+  .nav .wordmark{display:flex;align-items:center;gap:14px;}
+  .nav .logo{
+    height:44px;width:44px;flex-shrink:0;display:block;
+  }
+  .wm-text span{display:block;}
+  .nav-links{
+    display:flex;gap:26px;list-style:none;align-items:center;
+    flex-wrap:nowrap;
+  }
+  .nav-links a{
+    text-decoration:none;font-size:12px;
+    letter-spacing:0.14em;text-transform:uppercase;color:var(--ink);
+    white-space:nowrap;
+    padding:6px 0;border-bottom:1px solid transparent;
+    transition:border-color .2s ease,color .2s ease;
+  }
+  .nav-links a:hover{color:var(--forest);border-bottom-color:var(--gold);}
+  .nav-links a.nav-cta{
+    border:1px solid var(--gold);padding:10px 18px;color:var(--forest);
+  }
+  .nav-links a.nav-cta:hover{background:var(--gold);color:var(--forest-deep);border-bottom-color:var(--gold);}
+  .menu-btn{
+    display:none;background:none;border:1px solid var(--forest);
+    color:var(--forest);font-family:var(--serif);
+    font-size:11px;letter-spacing:0.16em;text-transform:uppercase;
+    padding:10px 16px;cursor:pointer;white-space:nowrap;
+  }
+  @media (max-width:1080px){
+    .menu-btn{display:block;}
+    .nav-links{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      background:var(--cream);flex-direction:column;gap:0;
+      border-bottom:1px solid rgba(198,165,108,0.35);
+      padding:10px 0 20px;
+    }
+    .nav-links.open{display:flex;}
+    .nav-links li{width:100%;text-align:center;}
+    .nav-links a{display:inline-block;padding:14px 0;}
+    .nav-links a.nav-cta{margin-top:10px;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 72px;text-align:center;}
+  .hero .kicker{
+    font-size:12px;letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:34px;
+  }
+  .hero h1{
+    font-size:clamp(44px,7.5vw,84px);
+    font-style:italic;
+    letter-spacing:0.01em;
+  }
+  .hero .lede{max-width:640px;margin:30px auto 42px;}
+  .hero-ctas{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+
+  /* ---------- numbers strip ---------- */
+  .numbers{
+    border-top:1px solid rgba(198,165,108,0.4);
+    border-bottom:1px solid rgba(198,165,108,0.4);
+    background:var(--forest);
+  }
+  .numbers .wrap{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    text-align:center;
+  }
+  .numbers .cell{padding:34px 12px;}
+  .numbers .cell + .cell{border-left:1px solid rgba(198,165,108,0.35);}
+  .numbers .n{font-size:32px;color:var(--cream);}
+  .numbers .l{
+    font-size:11px;letter-spacing:0.24em;text-transform:uppercase;
+    color:var(--gold-soft);margin-top:6px;
+  }
+  @media (max-width:700px){
+    .numbers .wrap{grid-template-columns:repeat(2,1fr);}
+    .numbers .cell:nth-child(3){border-left:none;}
+    .numbers .cell:nth-child(1),.numbers .cell:nth-child(2){border-bottom:1px solid rgba(198,165,108,0.35);}
+  }
+
+  /* ---------- two-column feature ---------- */
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  @media (max-width:860px){.feature{grid-template-columns:1fr;gap:44px;}}
+  .feature .visual{min-width:0;}
+  .feature.guide{grid-template-columns:1.7fr 1fr;gap:56px;}
+  @media (max-width:860px){.feature.guide{grid-template-columns:1fr;}}
+
+  /* ---------- palette preview (matches the palette tool format) ---------- */
+  .palette-frame{
+    border:1px solid rgba(51,67,49,0.25);
+    background:#FFFFFF;
+    box-shadow:0 1px 3px rgba(51,67,49,0.08);
+  }
+  .palette-cols{display:flex;}
+  .palette-cols .col{display:flex;flex-direction:column;}
+  .palette-cols .col:nth-child(1){flex:3;}
+  .palette-cols .col:nth-child(2){flex:2.2;}
+  .palette-cols .col:nth-child(3){flex:1.6;}
+  .palette-cols .col:nth-child(4){flex:1.1;}
+  .palette-cols .col:nth-child(5){flex:1.2;}
+  .palette-cols .chip{height:110px;}
+  .palette-cols .col:nth-child(1) .chip{background:#F6F3EF;border-bottom:1px solid #EFEAE1;}
+  .palette-cols .col:nth-child(2) .chip{background:#94AE8F;}
+  .palette-cols .col:nth-child(3) .chip{background:#334331;}
+  .palette-cols .col:nth-child(4) .chip{background:#D7CCC1;}
+  .palette-cols .col:nth-child(5) .chip{background:#D4AF37;}
+  .palette-cols .lab{
+    padding:12px 5px 14px;
+    text-align:center;
+    font-size:8.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    line-height:1.7;
+    border-left:1px solid #F1EDE5;
+  }
+  .palette-cols .col:first-child .lab{border-left:none;}
+  .palette-cols .lab .dot{
+    display:block;width:8px;height:8px;border-radius:50%;
+    margin:0 auto 7px;border:1px solid rgba(51,67,49,0.15);
+  }
+  .palette-cols .lab b{
+    display:block;font-weight:400;color:var(--ink);
+    font-size:9.5px;letter-spacing:0.16em;
+  }
+  .hex-row{
+    display:flex;gap:8px;flex-wrap:nowrap;
+    margin-top:12px;
+  }
+  .hex-row .hex{
+    display:flex;align-items:center;gap:6px;
+    flex:1;min-width:0;
+    border:1px solid rgba(51,67,49,0.2);
+    background:#FFFFFF;
+    padding:6px 8px;
+    font-size:10px;
+    color:var(--ink);
+  }
+  .hex-row .hex > div{min-width:0;overflow:hidden;}
+  .hex-row .hex i{
+    flex-shrink:0;
+    width:10px;height:10px;border-radius:50%;
+    border:1px solid rgba(51,67,49,0.15);
+    font-style:normal;
+  }
+  .hex-row .hex span{
+    display:block;font-size:7.5px;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  @media (max-width:560px){
+    .hex-row{flex-wrap:wrap;}
+    .hex-row .hex{flex:0 1 auto;}
+  }
+  @media (max-width:560px){
+    .palette-cols .lab{font-size:8px;letter-spacing:0.08em;padding:10px 3px 12px;}
+    .palette-cols .lab b{letter-spacing:0.1em;}
+  }
+
+  /* ---------- bingo card ---------- */
+  .bingo-frame{border:1px solid var(--forest);padding:14px;background:var(--cream);}
+  .bingo-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+    background:rgba(51,67,49,0.3);
+    border:1px solid rgba(51,67,49,0.3);
+  }
+  .bingo-grid div{
+    background:var(--cream);
+    aspect-ratio:1/1;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+    font-size:clamp(9.5px,1.15vw,12.5px);
+    font-style:italic;
+    color:var(--forest);
+    padding:10px;
+    line-height:1.55;
+  }
+  .bingo-grid div.hit{background:var(--sand);}
+  .bingo-grid div.star{color:var(--gold);font-size:22px;font-style:normal;}
+  .bingo-frame .caption{
+    display:flex;justify-content:space-between;
+    font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--muted);padding:12px 4px 2px;
+  }
+
+  /* ---------- template links ---------- */
+  .template-list{list-style:none;margin-top:28px;}
+  .template-list li{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;
+    padding:16px 0;
+    border-bottom:1px solid rgba(198,165,108,0.4);
+  }
+  .template-list li:first-child{border-top:1px solid rgba(198,165,108,0.4);}
+  .template-list .t-name{color:var(--ink);}
+  .template-list .t-name::before{content:"✦";color:var(--gold);margin-right:12px;font-size:11px;}
+
+  /* ---------- photo frames ---------- */
+  .photo-frame{
+    border:1px solid var(--forest);
+    padding:14px;
+    background:var(--cream);
+  }
+  .photo-frame img{display:block;width:100%;height:auto;}
+  .photo-frame .photo-caption{
+    font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--muted);padding:12px 4px 2px;text-align:center;
+  }
+  .bingo-langs{display:flex;justify-content:center;align-items:center;gap:8px;padding:12px 4px 2px;}
+  .bingo-langs button{
+    background:none;border:none;cursor:pointer;
+    font-family:var(--serif);
+    font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--muted);padding:2px 4px;
+  }
+  .bingo-langs button:hover{color:var(--forest);}
+  .bingo-langs button[aria-pressed="true"]{color:var(--gold);}
+  .bingo-langs .sep{font-size:11px;color:var(--muted);}
+  .photo-placeholder{
+    aspect-ratio:4/5;
+    background:var(--sand);
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+    font-size:12px;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--muted);
+    padding:20px;
+  }
+
+  /* ---------- prompt box (brand signature) ---------- */
+  .prompt-box{
+    background:var(--cream);
+    border:1px solid var(--forest);
+    padding:34px 38px;
+    position:relative;
+    text-align:left;
+  }
+  .prompt-box .tag{
+    position:absolute;top:-11px;left:26px;
+    background:var(--cream);
+    padding:0 12px;
+    font-size:11px;letter-spacing:0.24em;text-transform:uppercase;
+    color:var(--gold);
+  }
+  .prompt-box .tag::before{content:"✦ ";}
+  .prompt-box p{font-style:italic;color:var(--ink);}
+
+  /* ---------- waitlist ---------- */
+  .waitlist{background:var(--forest);color:var(--cream);}
+  .waitlist h2{color:var(--cream);}
+  .waitlist .lede{color:#DCE2D8;}
+  .waitlist .eyebrow{color:var(--gold);}
+  .waitlist .form-note{color:#AEB9AA;}
+  .waitlist .signup input[type="email"]{
+    border-color:var(--gold);background:var(--forest-deep);color:var(--cream);
+  }
+  .waitlist .signup input::placeholder{color:#8B968A;}
+
+  /* ---------- forms ---------- */
+  .signup{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;}
+  .signup input[type="email"]{
+    flex:1;min-width:230px;
+    font-family:var(--serif);font-size:15px;
+    padding:15px 18px;
+    border:1px solid var(--forest);
+    background:var(--cream);color:var(--ink);
+  }
+  .signup input::placeholder{color:var(--muted);font-style:italic;}
+  .form-note{font-size:13px;color:var(--muted);margin-top:14px;font-style:italic;}
+
+  /* ---------- power hour ---------- */
+  .ph-list{list-style:none;margin:26px 0 10px;}
+  .ph-list li{
+    padding:13px 0 13px 30px;position:relative;
+    border-bottom:1px solid rgba(198,165,108,0.35);
+  }
+  .ph-list li::before{
+    content:"✦";position:absolute;left:2px;color:var(--gold);font-size:12px;
+  }
+  .price-line{
+    margin:30px 0 26px;
+    font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--forest);
+  }
+  .price-line b{font-weight:700;}
+
+  /* ---------- honest promise ---------- */
+  .honest .big{
+    font-size:clamp(22px,3vw,30px);
+    font-style:italic;line-height:1.6;
+    max-width:760px;margin:0 auto;
+    color:var(--cream);
+  }
+  .honest .big em{color:var(--gold);font-style:italic;}
+  .honest .small{max-width:640px;margin:28px auto 0;color:#DCE2D8;font-size:16px;}
+
+  /* ---------- bonus band (free guide) ---------- */
+  .bonus{
+    background:var(--forest);
+    border-top:1px solid rgba(198,165,108,0.4);
+    border-bottom:1px solid rgba(198,165,108,0.4);
+    padding:80px 0;
+  }
+  .bonus .eyebrow{color:var(--gold);}
+  .bonus h3{font-size:24px;font-style:italic;color:var(--cream);}
+  .bonus p{color:#DCE2D8;}
+  .bonus .prompt-box{
+    background:var(--cream);
+    border:1px solid var(--gold);
+  }
+  .bonus .prompt-box p{color:var(--ink);}
+  .bonus .prompt-box .tag{
+    background:var(--forest);
+    color:var(--gold);
+  }
+
+  /* ---------- about ---------- */
+  .about-marks{
+    display:grid;grid-template-columns:1fr 1fr;gap:2px;
+    border:1px solid rgba(198,165,108,0.45);
+    background:rgba(198,165,108,0.45);
+  }
+  .about-marks div{
+    background:var(--cream);padding:26px 24px;
+    font-size:15px;line-height:1.6;
+  }
+  .about-marks div b{
+    font-size:12px;letter-spacing:0.2em;text-transform:uppercase;
+    font-weight:400;
+    color:var(--forest);display:block;margin-bottom:6px;
+  }
+  @media (max-width:600px){.about-marks{grid-template-columns:1fr;}}
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--forest-deep);color:#C9D1C5;
+    padding:70px 0 40px;text-align:center;font-size:14px;
+  }
+  footer .wordmark{color:var(--cream);display:inline-block;margin-bottom:8px;white-space:normal;}
+  footer .tagline{font-style:italic;color:var(--gold);margin-bottom:34px;}
+  .foot-links{list-style:none;display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-bottom:34px;}
+  .foot-links a{
+    color:#C9D1C5;text-decoration:none;font-size:11.5px;
+    letter-spacing:0.16em;text-transform:uppercase;
+  }
+  .foot-links a:hover{color:var(--gold);}
+  .langs{font-size:11px;letter-spacing:0.3em;color:var(--gold-soft);margin-bottom:26px;}
+  .legal{font-size:12px;color:#8B968A;}
+
+  /* ---------- minigolf page ---------- */
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .signup button.btn{font-size:13px;}
+  .signup-status{min-height:1.75em;margin-top:14px;font-style:italic;color:#DCE2D8;}
+  .build-photos .photo-frame + .photo-frame{margin-top:24px;}
+  .rules-wrap{max-width:720px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="./"><img class="logo" src="images/logo.png" alt="" onerror="this.style.display='none'"><span class="wm-text"><span>The Resourceful</span><span>Bride</span></span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav(this)">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="./#ebook">The Guide</a></li>
+      <li><a href="./#powerhour">Power Hour</a></li>
+      <li><a href="./#palette">Palette Tool</a></li>
+      <li><a href="./#bingo">Photo Bingo</a></li>
+      <li><a href="minigolf">Minigolf</a></li>
+      <li><a href="./#about">About</a></li>
+      <li><a class="nav-cta" href="#rules-card">Free rules card</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero wrap">
+    <p class="kicker">Real Wedding Detail · Lawn Games</p>
+    <h1>Sketched on a napkin.</h1>
+    <div class="double-rule"></div>
+    <p class="lede">Three minigolf holes my dad and I built for our wedding. Guests from four to 87 played them all weekend, in three languages.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="#rules-card">Get the free rules card</a>
+      <a class="btn ghost" href="#build-guide">The build guide</a>
+    </div>
+  </section>
+
+  <!-- ================= THE STORY ================= -->
+  <section class="section">
+    <div class="wrap feature">
+      <div class="visual">
+        <div class="photo-frame">
+          <img src="images/minigolf-hearts.jpg" alt="A wedding minigolf hole with a white heart wall and heart obstacles on green turf, set up on a lawn" width="1200" height="1354">
+          <div class="photo-caption">The heart wall</div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">The Story</p>
+        <h2>Three holes and a pen</h2>
+        <p>I knew I wanted lawn games. Then I found wedding minigolf courses on Pinterest and got far too excited. So I took my dad to dinner and showed him the photos. He said sure. Then he took out a pen and drew three holes on the napkin.</p>
+        <p style="margin-top:14px;">Three weeks later we were at the hardware shop together. A weekend later, the holes existed. He tested every obstacle before fixing it in place and drove the whole course to the venue himself. He had also added one detail he never told me about. Guests found it on the day.</p>
+        <p style="margin-top:14px;">They played all weekend. I still bring the holes out when people come over.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY IT WORKS ================= -->
+  <section class="section alt">
+    <div class="wrap feature">
+      <div>
+        <p class="eyebrow">Why It Works</p>
+        <h2>The game that explains itself</h2>
+        <p>We had 120 guests and three languages. Minigolf needed no translation: one look at the hole and you know what to do. Our youngest guest was four and our oldest was 87, and both played the same holes within the same hour.</p>
+        <p style="margin-top:14px;">We still wrote the rules down in all three languages and set them next to the course. Most guests never needed them. The card was there for anyone who wanted to be sure, and seeing their own language on it told them someone had thought of them before they arrived.</p>
+      </div>
+      <div class="visual">
+        <div class="photo-frame">
+          <img src="images/minigolf-play.jpg" alt="A putter and a golf ball on a minigolf hole with white heart obstacles, a wedding dress in the background" width="1600" height="1017" loading="lazy">
+          <div class="photo-caption">On the day</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FREE RULES CARD (EMAIL SIGNUP) ================= -->
+  <section class="section waitlist" id="rules-card">
+    <div class="wrap rules-wrap center">
+      <p class="eyebrow">Free · English, French, German</p>
+      <h2>The rules card</h2>
+      <p class="lede">The card we set next to our course: the rules and the scoring in all three languages, on one printable page. Leave your email and the card comes straight to your inbox.</p>
+      <!-- ==================================================== -->
+      <!-- MAILERLITE: the form posts to the address in         -->
+      <!-- MAILERLITE_ACTION in the script at the bottom of     -->
+      <!-- this file. Until it is filled in, the button shows   -->
+      <!-- a friendly "opening soon" note and sends nothing.    -->
+      <!-- ==================================================== -->
+      <form class="signup" id="rules-form" novalidate style="justify-content:center;">
+        <label class="sr-only" for="rules-email">Your email address</label>
+        <input type="email" id="rules-email" name="fields[email]" placeholder="Your email address" autocomplete="email" required>
+        <input type="hidden" name="ml-submit" value="1">
+        <input type="hidden" name="anticsrf" value="true">
+        <button type="submit" class="btn gold">Send me the card</button>
+      </form>
+      <p class="signup-status" id="rules-status" role="status" aria-live="polite"></p>
+      <p class="form-note">You will also hear first when the build guide is ready. Occasional emails, and you can unsubscribe at any time.</p>
+    </div>
+  </section>
+
+  <!-- ================= BUILD GUIDE ================= -->
+  <section class="section" id="build-guide">
+    <div class="wrap feature">
+      <div>
+        <p class="eyebrow">Coming Soon · The Build Guide</p>
+        <h2>Build your own course</h2>
+        <p>So many people have asked how we built our course that I am writing it all down, exactly the way we did it.</p>
+        <ul class="ph-list">
+          <li>A shopping list of everything we bought</li>
+          <li>Step-by-step instructions for building the holes</li>
+        </ul>
+        <p style="margin-top:14px;">Sign up for the rules card and you will hear first when the guide is ready.</p>
+        <div style="margin-top:30px;">
+          <a class="btn ghost" href="#rules-card">Get on the list</a>
+        </div>
+      </div>
+      <div class="visual build-photos">
+        <div class="photo-frame">
+          <img src="images/minigolf-build-measure.jpg" alt="Marking a timber board with a folding ruler and pencil on a workbench" width="1400" height="607" loading="lazy">
+          <div class="photo-caption">Marking the cuts</div>
+        </div>
+        <div class="photo-frame">
+          <img src="images/minigolf-build-frame.jpg" alt="A minigolf hole frame on trestles, next to a finished hole with green turf" width="1400" height="729" loading="lazy">
+          <div class="photo-caption">Frame and turf</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MORE GUEST GAMES ================= -->
+  <section class="section alt">
+    <div class="wrap narrow center">
+      <p class="eyebrow">More Guest Games</p>
+      <h2>Trilingual Wedding Photo Bingo</h2>
+      <p>A game for the tables, with the full card in English, French and German so each table plays in the language it speaks. The minimalist design is free.</p>
+      <div style="margin-top:30px;">
+        <a class="btn" href="./#bingo">See the photo bingo</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <span class="wordmark"><span>The Resourceful</span><span>Bride</span></span>
+    <p class="tagline">Finally, a plan.</p>
+    <ul class="foot-links">
+      <li><a href="https://palette.theresourcefulbride.com" target="_blank" rel="noopener">Palette Tool</a></li>
+      <li><a href="./#bingo">Photo Bingo</a></li>
+      <li><a href="minigolf">Minigolf</a></li>
+      <li><a href="./#ebook">The Guide</a></li>
+      <li><a href="https://payhip.com/TheResourcefulBride" target="_blank" rel="noopener">Power Hour</a></li>
+      <li><a href="https://www.etsy.com/shop/ResourcefulBrides" target="_blank" rel="noopener">Etsy Shop</a></li>
+      <li><a href="https://www.instagram.com/theresourcefulbride" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+    <p class="legal">© 2026 The Resourceful Bride. AI drafts, you decide.</p>
+  </div>
+</footer>
+
+<script>
+  /* ==================================================== */
+  /* MAILERLITE: paste the form address here. It is the   */
+  /* action="..." value from MailerLite's "HTML code"     */
+  /* embed and looks like                                 */
+  /* https://assets.mailerlite.com/jsonp/.../subscribe    */
+  /* ==================================================== */
+  var MAILERLITE_ACTION = 'https://assets.mailerlite.com/jsonp/2265314/forms/205553470416094332/subscribe';
+  /* Counts a form view in MailerLite's form statistics, same as their own embed. */
+  try { fetch('https://assets.mailerlite.com/jsonp/2265314/forms/205553470416094332/takel'); } catch(e) {}
+
+  (function(){
+    var form = document.getElementById('rules-form');
+    var status = document.getElementById('rules-status');
+    var email = document.getElementById('rules-email');
+    var button = form.querySelector('button');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!email.value || !email.checkValidity()){
+        status.textContent = 'Please enter a valid email address.';
+        email.focus();
+        return;
+      }
+      if(!MAILERLITE_ACTION){
+        status.textContent = 'The rules card is opening very soon. Please check back in a few days.';
+        return;
+      }
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      fetch(MAILERLITE_ACTION, { method:'POST', body:new FormData(form) })
+        .then(function(r){ return r.json().catch(function(){ return { success: r.ok }; }); })
+        .then(function(data){
+          if(data && data.success){
+            form.style.display = 'none';
+            status.textContent = 'Thank you. Check your inbox and confirm your email address, and the rules card will follow.';
+          } else {
+            throw new Error('not ok');
+          }
+        })
+        .catch(function(){
+          button.disabled = false;
+          status.textContent = 'Something went wrong. Please try again in a moment.';
+        });
+    });
+  })();
+
+  function toggleNav(btn){
+    var links = document.getElementById('nav-links');
+    var open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  document.querySelectorAll('#nav-links a').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.getElementById('nav-links').classList.remove('open');
+      document.querySelector('.menu-btn').setAttribute('aria-expanded','false');
+    });
+  });
+</script>
+
+</body>
+</html>
